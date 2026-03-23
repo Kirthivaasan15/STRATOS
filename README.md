@@ -1,27 +1,42 @@
 # STRATOS 🏎️
 
-**Formula 1 Race Strategy Simulation Engine**
+![STRATOS Preview](preview.png)
 
-STRATOS is a real-time race strategy decision-support platform for Formula 1. It ingests live telemetry from the [OpenF1 API](https://openf1.org), models tyre degradation and vehicle performance, runs 10 000+ Monte Carlo race simulations per strategy update, and recommends optimal pit timing through an interactive Plotly Dash dashboard.
+**Industrial-Grade Formula 1 Race Strategy Simulation Engine**
+
+STRATOS is a high-performance race strategy decision-support platform for Formula 1. It ingests live telemetry from the [OpenF1 API](https://openf1.org), models tyre degradation and vehicle performance, and runs massive Monte Carlo race simulations to recommend optimal pit timing via an interactive HUD-style dashboard.
 
 ---
 
-## Architecture
+## 🤖 Multi-Agent System (MAS) Architecture
 
+STRATOS is powered by an autonomous event-driven Multi-Agent architecture that decouples data ingestion from strategy computation:
+
+```mermaid
+graph TD
+    API[OpenF1 API] --> TA[Telemetry Agent]
+    TA --> SM[State Manager]
+    SM --> DA[Dashboard App]
+    DA --> SA[Strategy Agent]
+    SA --> SIA[Simulation Agent]
+    SIA --> MC[Monte Carlo Engine]
+    MC --> SA
+    SA --> |Strategy Insight| DA
 ```
-OpenF1 API
-    ↓
-Multi-Agent Orchestrator (stratos/agents/)
- ├── Telemetry Agent (Asynchronous Data Ingestion)
- ├── Simulation Agent (Monte Carlo rollouts)
- └── Strategy Agent (Decision making & prescribing actions)
-    ↓
-Race State Engine    (stratos/state/)
-    ↓
-Vehicle & Tyre Models (stratos/models/)
-    ↓
-Plotly Dash Dashboard (stratos/dashboard/)
-```
+
+- **Telemetry Agent**: Handles asynchronous ingestion, rate-limiting, and state synchronization.
+- **Simulation Agent**: Autonomously manages the heavy-duty physics rollouts and scenario analysis.
+- **Strategy Agent**: Prescribes optimal pit windows and traffic risk assessments based on agent-coordinated insights.
+
+---
+
+## ✨ Features
+
+- **Live Leaderboard**: Real-time interval tracking, stint history, and tyre compound visualization.
+- **Strategy HUD**: Dynamic "Action Badges" (PIT/STAY) with predictive position gain and undercut success probability.
+- **Telemetry Explorer**: Deep-dive lap time analysis with dirty-air (traffic) impact indicators.
+- **Track Map**: Real-time GPS-derived car positioning on a specialized vector track map.
+- **Race Replay**: Complete session play/pause/scrub capability to analyze previous laps after the race.
 
 ---
 
