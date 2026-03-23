@@ -1,0 +1,200 @@
+
+/* 
+    STRATOS PROFESSIONAL DESIGN SYSTEM
+    A high-fidelity, command-centre aesthetic for F1 Strategy.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --f1-red: #E8002D;
+    --f1-red-glow: rgba(232, 0, 45, 0.4);
+    --bg-dark: #080808;
+    --bg-card: rgba(22, 22, 26, 0.7);
+    --bg-header: #050505;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --text-main: #F0F0F0;
+    --text-muted: #A0A0A5;
+    --accent-blue: #00D2FF;
+    --accent-green: #00FF87;
+    --accent-yellow: #FFFF00;
+}
+
+body {
+    background-color: var(--bg-dark) !important;
+    color: var(--text-main);
+    font-family: 'Outfit', -apple-system, sans-serif !important;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* ─── Premium Cards ─── */
+.card-premium {
+    background: var(--bg-card) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.7);
+    padding: 20px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--f1-red);
+    transition: height 0.3s ease;
+}
+
+.card-premium:hover {
+    border: 1px solid rgba(232, 0, 45, 0.2) !important;
+    box-shadow: 0 15px 50px 0 rgba(232, 0, 45, 0.1);
+}
+
+.card-premium:hover::before {
+    height: 100%;
+}
+
+/* ─── Header ─── */
+.stratos-header {
+    background: var(--bg-header);
+    border-bottom: 2px solid var(--f1-red);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    padding: 16px 32px;
+    z-index: 1000;
+    position: sticky;
+    top: 0;
+}
+
+.logo-text {
+    font-weight: 900;
+    letter-spacing: 0.25em;
+    font-size: 26px;
+    background: linear-gradient(90deg, #fff 0%, var(--f1-red) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px var(--f1-red-glow);
+}
+
+/* ─── Navigation ─── */
+.nav-tabs {
+    border-bottom: none !important;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.nav-link {
+    background: rgba(255,255,255,0.03) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 10px !important;
+    color: var(--text-muted) !important;
+    font-weight: 600 !important;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 12px 28px !important;
+    transition: all 0.3s ease !important;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.08) !important;
+    color: white !important;
+}
+
+.nav-link.active {
+    background: linear-gradient(135deg, var(--f1-red), #900) !important;
+    color: white !important;
+    border: 1px solid var(--f1-red) !important;
+    box-shadow: 0 0 20px var(--f1-red-glow);
+}
+
+/* ─── Leaderboard ─── */
+.leaderboard-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.leaderboard-row {
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    margin-bottom: 4px;
+}
+
+.leaderboard-row:hover {
+    background: rgba(255,255,255,0.05) !important;
+    transform: translateX(4px);
+}
+
+.pos-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    width: 32px;
+    display: inline-block;
+}
+
+/* ─── Interactive Elements ─── */
+.btn-primary-f1 {
+    background: var(--f1-red) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 12px !important;
+    box-shadow: 0 4px 15px var(--f1-red-glow);
+    transition: all 0.3s ease;
+}
+
+.btn-primary-f1:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px var(--f1-red-glow);
+    filter: brightness(1.1);
+}
+
+/* ─── Stats / Badges ─── */
+.badge-live {
+    background: #E8002D;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(232, 0, 45, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(232, 0, 45, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(232, 0, 45, 0); }
+}
+
+/* ─── Custom Dash Styling ─── */
+.Select-control {
+    background-color: #121212 !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+
+.Select-menu-outer {
+    background-color: #121212 !important;
+    border: 1px solid var(--f1-red) !important;
+    z-index: 9999 !important;
+}
+
+.rc-slider-track {
+    background-color: var(--f1-red) !important;
+}
+
+.rc-slider-handle {
+    border: solid 2px var(--f1-red) !important;
+    background-color: white !important;
+}
